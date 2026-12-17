@@ -270,7 +270,7 @@ footer img{height:22px;opacity:.85;margin-bottom:10px}
 const CONFIG = {
   WHATSAPP: "573206617954",   // número de Jez, con indicativo, sin +
   PIXEL_ID: "",               // ID del Píxel de Meta (vacío = sin píxel)
-  SHEET_URL: ""               // URL de la app web de Google Apps Script (vacío = sin hoja)
+  SHEET_URL: "https://script.google.com/macros/s/AKfycbxKcQaNcuKyrSp6etwPLW_2WHHss-vsnHRH5-vu77ud05n_M7ljHGwXNixgacPhuKg/exec"               // URL de la app web de Google Apps Script (vacío = sin hoja)
 };
 /* ========================================================= */
 
@@ -345,7 +345,7 @@ document.getElementById('enviar').addEventListener('click', () => {
   };
   // Respaldo en Google Sheets (no bloquea al usuario)
   if (CONFIG.SHEET_URL) {
-    const body = new URLSearchParams(lead);
+    const body = new URLSearchParams({...lead, whatsapp: "'" + lead.whatsapp});
     try { if (!navigator.sendBeacon(CONFIG.SHEET_URL, body)) fetch(CONFIG.SHEET_URL, {method: 'POST', mode: 'no-cors', body}); }
     catch (e) { fetch(CONFIG.SHEET_URL, {method: 'POST', mode: 'no-cors', body}); }
   }
